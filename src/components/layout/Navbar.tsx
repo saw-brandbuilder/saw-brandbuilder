@@ -38,6 +38,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
           <a href="#values" className="nav__link">Values</a>
           <a href="#services" className="nav__link">Services</a>
           <a href="#portfolio" className="nav__link">Portfolio</a>
+          <a href="/resources/" className="nav__link">Resources</a>
         </div>
         <a href="#contact" className="nav__cta" onClick={handleContactClick}>Contact</a>
       </div>
