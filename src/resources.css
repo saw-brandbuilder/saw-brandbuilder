@@ -49,6 +49,20 @@
 .rs-btn--lg { height: 52px; padding: 0 28px; font-size: 16px; }
 .rs-detail__note { margin-top: 20px; font-size: 13px; line-height: 1.7; color: #6B6B68; }
 .rs-detail__note a { text-decoration: underline; }
+/* update signup */
+.rs-sub { margin-top: 28px; padding: 20px; background: #fff; border: 1px solid #E3E2DD; border-radius: 12px; }
+.rs-sub__title { font-weight: 700; font-size: 15px; }
+.rs-sub__desc { margin-top: 6px; font-size: 13px; line-height: 1.7; color: #444; }
+.rs-sub__row { display: flex; gap: 8px; margin-top: 14px; }
+.rs-sub__row input { flex: 1; min-width: 0; height: 42px; border: 1px solid #CFCEC8; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 14px; background: #fff; }
+.rs-sub__row input:focus { outline: 2px solid #111; outline-offset: -1px; }
+.rs-sub__row .rs-btn { border: none; cursor: pointer; }
+.rs-sub__row .rs-btn:disabled { opacity: .6; }
+.rs-sub__agree { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 13px; }
+.rs-sub__agree input { margin-top: 3px; accent-color: #111; }
+.rs-sub__terms { margin-top: 8px; font-size: 11px; line-height: 1.7; color: #6B6B68; }
+.rs-sub__err { margin-top: 8px; font-size: 12px; color: #D92B2B; }
+.rs-sub--done { font-size: 14px; font-weight: 600; }
 @media (max-width: 760px) {
   .rs-nav__menu { gap: 16px; }
   .rs-grid { grid-template-columns: 1fr 1fr; gap: 12px; }

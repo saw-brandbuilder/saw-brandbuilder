@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Footer from '../components/layout/Footer';
 import { resources, type Resource } from '../data/resources';
 
@@ -7,6 +7,51 @@ const STAGE_COLOR: Record<string, string> = {
 };
 
 const idFromHash = () => decodeURIComponent(window.location.hash.replace('#', '')).toUpperCase();
+
+
+function UpdateSignup({ r }: { r: Resource }) {
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (state === 'sending') return;
+    setState('sending');
+    try {
+      const fd = new FormData(e.currentTarget);
+      fd.append('fi-sender-fullName', '자료실 업데이트 구독');
+      fd.append('fi-select-topic', 'Resource update');
+      fd.append('fi-text-message', `${r.id} ${r.title} — 업데이트 버전 안내 신청 (개인정보 수집·이용 동의함)`);
+      // @ts-ignore
+      const forminit = new window.Forminit();
+      const { error } = await forminit.submit('f8o6b32oaof', fd);
+      setState(error ? 'error' : 'done');
+    } catch {
+      setState('error');
+    }
+  };
+  if (state === 'done') {
+    return <div className="rs-sub rs-sub--done">등록됐어요. 새 버전이 나오면 메일로 알려 드릴게요.</div>;
+  }
+  return (
+    <form className="rs-sub" onSubmit={onSubmit}>
+      <div className="rs-sub__title">업데이트 버전 받기 <span className="rs-muted">(선택)</span></div>
+      <p className="rs-sub__desc">새 버전이 나오면 메일로 알려 드려요. 입력하지 않아도 위에서 바로 내려받을 수 있어요.</p>
+      <div className="rs-sub__row">
+        <input type="email" name="fi-sender-email" required placeholder="you@brand.com" aria-label="메일 주소" />
+        <button type="submit" className="rs-btn" disabled={state === 'sending'}>{state === 'sending' ? '보내는 중…' : '받아 보기'}</button>
+      </div>
+      <label className="rs-sub__agree">
+        <input type="checkbox" required />
+        <span>[필수] 개인정보 수집·이용에 동의합니다.</span>
+      </label>
+      <p className="rs-sub__terms">
+        수집 항목: 메일 주소 · 목적: S A W 무료 양식의 업데이트 버전 안내 · 보유 기간: 수신 거부 요청 시까지(최대 2년).
+        동의하지 않을 수 있으며, 이 경우 업데이트 안내를 받을 수 없을 뿐 자료 다운로드에는 영향이 없습니다.
+        수신 거부는 saw@saw-brandbuilder.com 으로 요청해 주세요.
+      </p>
+      {state === 'error' && <p className="rs-sub__err">전송에 실패했어요. 잠시 후 다시 시도해 주세요.</p>}
+    </form>
+  );
+}
 
 function Detail({ r }: { r: Resource }) {
   return (
@@ -28,6 +73,7 @@ function Detail({ r }: { r: Resource }) {
             <span className="rs-mono rs-muted">{r.format} · {r.size}</span>
             <a className="rs-btn rs-btn--lg" href={r.file} download={r.downloadName}>다운로드 ↓</a>
           </div>
+          <UpdateSignup r={r} />
           <p className="rs-detail__note">기본값은 예시이며 자유롭게 고쳐 쓰셔도 됩니다.<br />문의 <a href="mailto:saw@saw-brandbuilder.com">saw@saw-brandbuilder.com</a></p>
         </div>
       </div>
