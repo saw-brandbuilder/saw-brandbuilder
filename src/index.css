@@ -174,7 +174,7 @@ button { border: none; background: none; font: inherit; color: inherit; cursor: 
 .nav__cta--res { display: none; }
 @media (max-width: 720px) {
   .nav__menu { display: none; }
-  .nav__cta--res { display: inline-block; }
+  .nav__cta--res { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0 !important; }
   .nav__cta { padding: 8px 12px; letter-spacing: 0.08em; font-size: 11px; }
   .nav__actions { gap: 6px; }
 }
@@ -197,7 +197,7 @@ button { border: none; background: none; font: inherit; color: inherit; cursor: 
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 40px 0;
+  padding: 40px var(--gutter-x);
 }
 .hero__eyebrow {
   display: flex;
