@@ -17,11 +17,11 @@ export default function Hero() {
         <div className="hero__rule" aria-hidden="true"></div>
         <div className="hero__subcopy">
           <p className="hero__subcopy-en">
-            S A W is a Brand Builder that helps brands execute with greater clarity and grow with confidence,<br />
+            S A W is a Brand Builder that helps brands execute with greater clarity and grow with confidence,{' '}<br />
             by structuring and precisely managing the entire journey from product planning to production.
           </p>
           <p className="hero__subcopy-kr">
-            S A W는 제품 기획부터 생산까지의 전 과정을 구조화하고 정교하게 관리하여,<br />
+            S A W는 제품 기획부터 생산까지의 전 과정을 구조화하고 정교하게 관리하여,{' '}<br />
             브랜드가 더 명확하게 실행하고 더 안정적으로 성장할 수 있도록 돕는 Brand Builder 입니다.
           </p>
         </div>

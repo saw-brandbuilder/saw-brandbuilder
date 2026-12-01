@@ -1082,3 +1082,36 @@ button { border: none; background: none; font: inherit; color: inherit; cursor: 
     padding: 32px 24px;
   }
 }
+
+/* --------------------------------------------------------------------
+    Mobile refinements (≤720px) — design review 2026-12-02
+    -------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  /* Nav: share the 22px gutter with the page, give the logo room */
+  .nav .logo { margin-left: 0 !important; }
+  .nav .logo__img { height: 30px; }
+  .nav__inner { gap: 12px; }
+  .nav__actions { margin-left: auto; flex-shrink: 0; }
+  .nav__cta { padding: 8px 11px; }
+
+  /* Hero: restore side gutter (was overridden by padding shorthand) */
+  .hero__main { padding: 40px var(--gutter-x); }
+  .hero__subcopy br { display: none; }
+  .hero__headline { font-size: clamp(34px, 10.2vw, 44px); }
+  .hero__subcopy p { font-size: 14px; line-height: 1.65; }
+
+  /* Denser content sections */
+  .values, .services, .process { padding-top: 64px; padding-bottom: 64px; }
+  .values__item { padding: 28px 0; gap: 12px; }
+  .values__tag { font-size: 14px; margin-top: 4px; }
+  .values__desc { font-size: 14px; line-height: 1.55; margin-top: 4px; }
+  .process__step { padding: 24px 0; gap: 8px; }
+  .process__step::before { width: 48px; }
+  .process__desc { font-size: 14px; line-height: 1.55; margin-top: 4px; }
+  .pillar__desc { font-size: 15px; }
+  .pillar__list li { font-size: 14px; gap: 12px; grid-template-columns: 28px 1fr auto; }
+  .pillar__list .kr { font-size: 12px; }
+
+  /* Footer: readable sizes */
+  .footer__col dl, .footer__brand-copy { font-size: 14px; }
+}
