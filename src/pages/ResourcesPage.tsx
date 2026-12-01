@@ -2,9 +2,9 @@ import { useEffect, useState, type FormEvent } from 'react';
 import Footer from '../components/layout/Footer';
 import { resources, type Resource } from '../data/resources';
 
-const STAGE_COLOR: Record<string, string> = {
-  plan: '#92A3B6', sample: '#A2B69F', mat: '#D6B882', prod: '#C6886C', ship: '#5E646C',
-};
+
+// 업데이트 메일 구독: 개인정보 처리방침·국외 이전 고지·구독 목적이 확정될 때까지 끔
+const SIGNUP_ENABLED = false;
 
 const idFromHash = () => decodeURIComponent(window.location.hash.replace('#', '')).toUpperCase();
 
@@ -61,7 +61,7 @@ function Detail({ r }: { r: Resource }) {
         <div className="rs-detail__thumb"><img src={r.thumb} alt={`${r.title} 미리보기`} /></div>
         <div className="rs-detail__info">
           <div className="rs-card__top">
-            <span className="rs-card__cat"><i style={{ background: STAGE_COLOR[r.stage] }} />{r.category}</span>
+            <span className="rs-card__cat"><i />{r.category}</span>
             <span className="rs-mono rs-muted">{r.id} · {r.date}</span>
           </div>
           <h1 className="rs-detail__title">{r.title}</h1>
@@ -73,8 +73,8 @@ function Detail({ r }: { r: Resource }) {
             <span className="rs-mono rs-muted">{r.format} · {r.size}</span>
             <a className="rs-btn rs-btn--lg" href={r.file} download={r.downloadName}>다운로드 ↓</a>
           </div>
-          <UpdateSignup r={r} />
-          <p className="rs-detail__note">기본값은 예시이며 자유롭게 고쳐 쓰셔도 됩니다.<br />문의 <a href="mailto:saw@saw-brandbuilder.com">saw@saw-brandbuilder.com</a></p>
+          {SIGNUP_ENABLED && <UpdateSignup r={r} />}
+          <p className="rs-detail__note">기본값은 온라인 브랜드 기준 예시값이며, 실제 기간은 품목·수량·원단에 따라 다릅니다. 자유롭게 고쳐 쓰셔도 됩니다.<br />문의 <a href="mailto:saw@saw-brandbuilder.com">saw@saw-brandbuilder.com</a></p>
         </div>
       </div>
     </section>
@@ -123,7 +123,7 @@ export default function ResourcesPage() {
                   </a>
                   <div className="rs-card__body">
                     <div className="rs-card__top">
-                      <span className="rs-card__cat"><i style={{ background: STAGE_COLOR[r.stage] }} />{r.category}</span>
+                      <span className="rs-card__cat"><i />{r.category}</span>
                       <span className="rs-mono rs-muted">{r.id} · {r.date}</span>
                     </div>
                     <h2 className="rs-card__title"><a href={`#${r.id.toLowerCase()}`}>{r.title}</a></h2>
@@ -137,7 +137,7 @@ export default function ResourcesPage() {
               ))}
             </section>
             <p className="container rs-note">
-              기본값은 예시이며 자유롭게 고쳐 쓰셔도 됩니다. 문의는 <a href="mailto:saw@saw-brandbuilder.com">saw@saw-brandbuilder.com</a>
+              기본값은 예시값이며 실제 기간은 품목·수량·원단에 따라 다릅니다. 문의는 <a href="mailto:saw@saw-brandbuilder.com">saw@saw-brandbuilder.com</a>
             </p>
           </>
         )}

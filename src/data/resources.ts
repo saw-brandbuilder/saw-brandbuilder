@@ -32,7 +32,7 @@ export const resources: Resource[] = [
       '기본값은 온라인 브랜드 기준 예시 (출시까지 12주)',
     ],
     format: 'XLSX',
-    size: '17 KB',
+    size: '20 KB',
     file: '/resources/saw-production-calendar-v1.xlsx',
     downloadName: 'Production Schedule Management Calendar_V1_SAW.xlsx',
     thumb: '/resources/thumbs/r-001.jpg',
