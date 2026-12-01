@@ -20,6 +20,8 @@ export default function Footer() {
               <dd><a href="tel:+821051240538">+82.10.5124.0538</a></dd>
               <dt>Instagram</dt>
               <dd><a href="https://instagram.com/s_a_w_brandbuilder" target="_blank" rel="noopener">@s_a_w_brandbuilder</a></dd>
+              <dt>Resources</dt>
+              <dd><a href="/resources/">자료실 · 무료 양식</a></dd>
             </dl>
           </div>
 
