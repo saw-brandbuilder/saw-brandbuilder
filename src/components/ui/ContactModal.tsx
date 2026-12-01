@@ -172,6 +172,20 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
             )}
           </div>
 
+          <div className="consent">
+            <label>
+              <input type="checkbox" required />
+              <span>[필수] 개인정보 수집·이용에 동의합니다.
+                <small>항목: 이름, 메일, 브랜드·회사(선택), 문의 내용, 첨부(선택) · 목적: 문의 응대 · 보유: 처리 완료 후 1년</small></span>
+            </label>
+            <label>
+              <input type="checkbox" required />
+              <span>[필수] 개인정보 국외 이전에 동의합니다.
+                <small>폼 접수 업체 Forminit(영국)의 아일랜드 서버로 제출 즉시 암호화 전송되며, 보유 기간은 위와 같습니다. 동의하지 않으면 saw@saw-brandbuilder.com 으로 직접 문의할 수 있습니다.</small></span>
+            </label>
+            <a href="/privacy/" target="_blank" rel="noopener">개인정보 처리방침 보기</a>
+          </div>
+
           <button 
             type="submit" 
             className="contact__submit"

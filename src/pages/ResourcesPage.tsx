@@ -4,8 +4,8 @@ import ContactModal from '../components/ui/ContactModal';
 import { resources, type Resource } from '../data/resources';
 
 
-// 업데이트 메일 구독: 개인정보 처리방침·국외 이전 고지·구독 목적이 확정될 때까지 끔
-const SIGNUP_ENABLED = false;
+// 업데이트 메일 구독: 처리방침(/privacy, 2026-12-02 시행) 게시와 함께 공개. 목적은 업데이트 안내 전용(A안)
+const SIGNUP_ENABLED = true;
 
 const idFromHash = () => decodeURIComponent(window.location.hash.replace('#', '')).toUpperCase();
 
@@ -20,7 +20,7 @@ function UpdateSignup({ r }: { r: Resource }) {
       const fd = new FormData(e.currentTarget);
       fd.append('fi-sender-fullName', '자료실 업데이트 구독');
       fd.append('fi-select-topic', 'Resource update');
-      fd.append('fi-text-message', `${r.id} ${r.title} — 업데이트 버전 안내 신청 (개인정보 수집·이용 동의함)`);
+      fd.append('fi-text-message', `${r.id} ${r.title} — 업데이트 버전 안내 신청 (수집·이용 동의, 국외 이전 동의, 처리방침 2026-12-02)`);
       // @ts-ignore
       const forminit = new window.Forminit();
       const { error } = await forminit.submit('f8o6b32oaof', fd);
@@ -40,15 +40,19 @@ function UpdateSignup({ r }: { r: Resource }) {
         <input type="email" name="fi-sender-email" required placeholder="you@brand.com" aria-label="메일 주소" />
         <button type="submit" className="rs-btn" disabled={state === 'sending'}>{state === 'sending' ? '보내는 중…' : '받아 보기'}</button>
       </div>
-      <label className="rs-sub__agree">
-        <input type="checkbox" required />
-        <span>[필수] 개인정보 수집·이용에 동의합니다.</span>
-      </label>
-      <p className="rs-sub__terms">
-        수집 항목: 메일 주소 · 목적: S A W 무료 양식의 업데이트 버전 안내 · 보유 기간: 수신 거부 요청 시까지(최대 2년).
-        동의하지 않을 수 있으며, 이 경우 업데이트 안내를 받을 수 없을 뿐 자료 다운로드에는 영향이 없습니다.
-        수신 거부는 saw@saw-brandbuilder.com 으로 요청해 주세요.
-      </p>
+      <div className="consent">
+        <label>
+          <input type="checkbox" required />
+          <span>[필수] 개인정보 수집·이용에 동의합니다.
+            <small>항목: 메일 주소 · 목적: 무료 양식 업데이트 버전 안내 · 보유: 수신 거부 시까지(최대 2년, 이후 파기). 동의하지 않으면 안내를 받을 수 없지만 다운로드에는 영향이 없습니다.</small></span>
+        </label>
+        <label>
+          <input type="checkbox" required />
+          <span>[필수] 개인정보 국외 이전에 동의합니다.
+            <small>이전받는 자: Forminit(영국) · 국가: 아일랜드 · 시기·방법: 신청 즉시 암호화 전송 · 보유: 위와 같음. 동의하지 않으면 saw@saw-brandbuilder.com 으로 직접 신청할 수 있습니다.</small></span>
+        </label>
+        <a href="/privacy/">개인정보 처리방침 보기</a>
+      </div>
       {state === 'error' && <p className="rs-sub__err">전송에 실패했어요. 잠시 후 다시 시도해 주세요.</p>}
     </form>
   );

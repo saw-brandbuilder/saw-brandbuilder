@@ -41,6 +41,7 @@ export default function Footer() {
         <div className="footer__bottom">
           <div>© 2026  /  S A W  Brandbuilder. All rights reserved.</div>
           <div className="footer__legal">
+            <a href="/privacy/" className="footer__privacy">개인정보 처리방침</a>
             <span>Seoul, KR</span>
             <span>Brand Builder / Production OS</span>
           </div>
