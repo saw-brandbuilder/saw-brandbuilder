@@ -34,7 +34,7 @@ export const resources: Resource[] = [
     format: 'XLSX',
     size: '17 KB',
     file: '/resources/saw-production-calendar-v1.xlsx',
-    downloadName: 'SAW_프로덕션캘린더_v1.xlsx',
+    downloadName: 'Production Schedule Management Calendar_V1_SAW.xlsx',
     thumb: '/resources/thumbs/r-001.jpg',
   },
 ];
