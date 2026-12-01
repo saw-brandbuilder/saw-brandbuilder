@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import Footer from '../components/layout/Footer';
+import ContactModal from '../components/ui/ContactModal';
 import { resources, type Resource } from '../data/resources';
 
 
@@ -83,6 +84,7 @@ function Detail({ r }: { r: Resource }) {
 
 export default function ResourcesPage() {
   const [openId, setOpenId] = useState(idFromHash());
+  const [contactOpen, setContactOpen] = useState(false);
   useEffect(() => {
     const onHash = () => { setOpenId(idFromHash()); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', onHash);
@@ -100,7 +102,7 @@ export default function ResourcesPage() {
           <nav className="rs-nav__menu">
             <a href="/" className="rs-nav__link">Home</a>
             <a href="/resources/" className="rs-nav__link is-active">Resources</a>
-            <a href="mailto:saw@saw-brandbuilder.com" className="rs-nav__cta">Contact</a>
+            <a href="/#contact" className="rs-nav__cta" onClick={(e) => { e.preventDefault(); setContactOpen(true); }}>Contact</a>
           </nav>
         </div>
       </header>
@@ -143,6 +145,7 @@ export default function ResourcesPage() {
         )}
       </main>
       <Footer />
+      <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
     </>
   );
 }
