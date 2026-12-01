@@ -31,17 +31,21 @@ export default function ResourcesPage() {
         <section className="container rs-grid" aria-label="자료 목록">
           {resources.map((r) => (
             <article className="rs-card" key={r.id}>
-              <div className="rs-card__bar" style={{ background: STAGE_COLOR[r.stage] }} />
-              <div className="rs-card__top">
-                <span className="rs-mono rs-muted">{r.id}</span>
-                <span className="rs-mono rs-muted">{r.date}</span>
-              </div>
-              <div className="rs-card__cat">{r.category}</div>
-              <h2 className="rs-card__title">{r.title}</h2>
-              <p className="rs-card__desc">{r.description}</p>
-              <div className="rs-card__foot">
-                <span className="rs-mono rs-muted">{r.format} · {r.size}</span>
-                <a className="rs-btn" href={r.file} download={r.downloadName}>다운로드 ↓</a>
+              <a className="rs-card__thumb" href={r.file} download={r.downloadName} aria-label={`${r.title} 다운로드`}>
+                <img src={r.thumb} alt={`${r.title} 미리보기`} loading="lazy" />
+                <span className="rs-card__tag rs-mono">{r.format}</span>
+              </a>
+              <div className="rs-card__body">
+                <div className="rs-card__top">
+                  <span className="rs-card__cat"><i style={{ background: STAGE_COLOR[r.stage] }} />{r.category}</span>
+                  <span className="rs-mono rs-muted">{r.id} · {r.date}</span>
+                </div>
+                <h2 className="rs-card__title">{r.title}</h2>
+                <p className="rs-card__desc">{r.description}</p>
+                <div className="rs-card__foot">
+                  <span className="rs-mono rs-muted">{r.format} · {r.size}</span>
+                  <a className="rs-btn" href={r.file} download={r.downloadName}>다운로드 ↓</a>
+                </div>
               </div>
             </article>
           ))}

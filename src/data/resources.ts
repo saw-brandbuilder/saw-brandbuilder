@@ -13,6 +13,7 @@ export interface Resource {
   size: string;        // 23 KB
   file: string;        // /resources/....
   downloadName: string;
+  thumb: string;       // /resources/thumbs/....
 }
 
 export const resources: Resource[] = [
@@ -34,5 +35,6 @@ export const resources: Resource[] = [
     size: '17 KB',
     file: '/resources/saw-production-calendar-v1.xlsx',
     downloadName: 'SAW_프로덕션캘린더_v1.xlsx',
+    thumb: '/resources/thumbs/r-001.jpg',
   },
 ];
