@@ -41,12 +41,13 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
           <a href="/resources/" className="nav__link">Resources</a>
         </div>
         <div className="nav__actions">
-          <a href="/resources/" className="nav__cta nav__cta--res" aria-label="Resources" title="Resources">
+          <a href="/resources/" className="nav__cta nav__cta--res">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3.5 1.5h6l3 3v10h-9z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
               <path d="M9.5 1.5v3h3" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
               <path d="M8 7v5M5.8 9.8 8 12l2.2-2.2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
+            <span>Resources</span>
           </a>
           <a href="#contact" className="nav__cta" onClick={handleContactClick}>Contact</a>
         </div>
