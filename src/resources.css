@@ -32,4 +32,33 @@
 .rs-btn:hover { background: #333; }
 .rs-note { padding-top: 8px; padding-bottom: clamp(72px, 9vw, 120px); font-size: 13px; color: #6B6B68; }
 .rs-note a { text-decoration: underline; }
-@media (max-width: 760px) { .rs-nav__menu { gap: 16px; } }
+
+
+.rs-card__title a:hover { text-decoration: underline; }
+/* detail */
+.rs-detail { padding-top: 40px; padding-bottom: clamp(72px, 9vw, 120px); }
+.rs-back { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #6B6B68; }
+.rs-back:hover { color: #111; }
+.rs-detail__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; margin-top: 28px; align-items: start; }
+.rs-detail__thumb { background: #fff; border: 1px solid #E3E2DD; border-radius: 16px; overflow: hidden; }
+.rs-detail__thumb img { width: 100%; height: auto; }
+.rs-detail__title { font-family: 'Pretendard', var(--font-sans); font-weight: 700; font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.03em; line-height: 1.3; margin-top: 16px; }
+.rs-detail__desc { margin-top: 14px; font-size: 16px; line-height: 1.75; color: #444; }
+.rs-detail__points { margin-top: 18px; padding-left: 18px; font-size: 14px; line-height: 1.9; color: #444; }
+.rs-detail__dl { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; padding-top: 20px; border-top: 1px solid #E3E2DD; font-size: 13px; }
+.rs-btn--lg { height: 52px; padding: 0 28px; font-size: 16px; }
+.rs-detail__note { margin-top: 20px; font-size: 13px; line-height: 1.7; color: #6B6B68; }
+.rs-detail__note a { text-decoration: underline; }
+@media (max-width: 760px) {
+  .rs-nav__menu { gap: 16px; }
+  .rs-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .rs-card { border-radius: 12px; }
+  .rs-card:hover { transform: none; box-shadow: none; }
+  .rs-card__body { display: none; }
+  .rs-card__thumb { border-bottom: none; aspect-ratio: 4 / 5; }
+  .rs-card__thumb img { object-fit: cover; object-position: top left; }
+  .rs-card__tag { right: 8px; bottom: 8px; font-size: 10px; }
+  .rs-detail__grid { grid-template-columns: 1fr; gap: 24px; }
+  .rs-detail__dl { flex-direction: column; align-items: stretch; }
+  .rs-btn--lg { justify-content: center; }
+}
