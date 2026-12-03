@@ -22,7 +22,7 @@ export const resources: Resource[] = [
     date: '2026.12',
     category: '일정 관리',
     stage: 'plan',
-    title: '프로덕션 캘린더 v1 · 온라인 브랜드',
+    title: '프로덕션 캘린더 v1.1 · 온라인 브랜드',
     description:
       '출시일만 넣으면 핵심 날짜와 주간 스케줄이 역산되는 엑셀 대시보드.',
     points: [
@@ -33,8 +33,8 @@ export const resources: Resource[] = [
     ],
     format: 'XLSX',
     size: '20 KB',
-    file: '/resources/saw-production-calendar-v1.xlsx',
-    downloadName: 'Production Schedule Management Calendar_V1_SAW.xlsx',
-    thumb: '/resources/thumbs/r-001.jpg',
+    file: '/resources/saw-production-calendar-v1.1.xlsx',
+    downloadName: 'Production Schedule Management Calendar_V1.1_SAW.xlsx',
+    thumb: '/resources/thumbs/r-001.jpg?v=2',
   },
 ];
