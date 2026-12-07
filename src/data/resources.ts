@@ -14,9 +14,32 @@ export interface Resource {
   file: string;        // /resources/....
   downloadName: string;
   thumb: string;       // /resources/thumbs/....
+  extra?: { label: string; format: string; size: string; file: string; downloadName: string };
 }
 
 export const resources: Resource[] = [
+  {
+    id: 'R-002',
+    date: '2026.12',
+    category: '스케줄 참고',
+    stage: 'plan',
+    title: '2027 공휴일 통합 캘린더 · 6개국',
+    description:
+      '한국·중국·베트남·인도네시아·미얀마·미국의 2027년 공휴일을 한 달력에 모았습니다. 해외 공장·거래처와 스케줄을 잡을 때 참고하세요.',
+    points: [
+      '6개국 공휴일 146건, 각국 정부 공식 발표 기준 (2026.11.30 확인)',
+      '대체공휴일, 중국 주말 출근일, 인도네시아 공동휴가까지 표시',
+      'PDF: 연간 한눈에 보기 + 월별 달력 (A4 가로 15쪽)',
+      '엑셀: 날짜별 6개국 비교표, 필터 되는 전체 목록, 국가별 요약',
+      '음력·이슬람력·새로 생긴 휴일은 * 표시. 현지 공지로 한 번 더 확인하세요',
+    ],
+    format: 'PDF',
+    size: '870 KB',
+    file: '/resources/saw-2027-holiday-calendar-6-countries.pdf',
+    downloadName: 'SAW_2027_Public_Holidays_6_Countries.pdf',
+    thumb: '/resources/thumbs/r-002.jpg',
+    extra: { label: '엑셀', format: 'XLSX', size: '47 KB', file: '/resources/saw-2027-holiday-calendar-6-countries.xlsx', downloadName: 'SAW_2027_Public_Holidays_6_Countries.xlsx' },
+  },
   {
     id: 'R-001',
     date: '2026.12',

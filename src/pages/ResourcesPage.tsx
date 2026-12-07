@@ -76,8 +76,14 @@ function Detail({ r }: { r: Resource }) {
           )}
           <div className="rs-detail__dl">
             <span className="rs-mono rs-muted">{r.format} · {r.size}</span>
-            <a className="rs-btn rs-btn--lg" href={r.file} download={r.downloadName}>다운로드 ↓</a>
+            <a className="rs-btn rs-btn--lg" href={r.file} download={r.downloadName}>{r.extra ? `${r.format} 다운로드 ↓` : '다운로드 ↓'}</a>
           </div>
+          {r.extra && (
+            <div className="rs-detail__dl">
+              <span className="rs-mono rs-muted">{r.extra.format} · {r.extra.size}</span>
+              <a className="rs-btn rs-btn--lg" href={r.extra.file} download={r.extra.downloadName}>{r.extra.format} 다운로드 ↓</a>
+            </div>
+          )}
           {SIGNUP_ENABLED && <UpdateSignup r={r} />}
           <p className="rs-detail__note">기본값은 온라인 브랜드 기준 예시값이며, 실제 기간은 품목·수량·원단에 따라 다릅니다. 자유롭게 고쳐 쓰셔도 됩니다.<br />문의 <a href="mailto:saw@saw-brandbuilder.com">saw@saw-brandbuilder.com</a></p>
         </div>
@@ -135,8 +141,8 @@ export default function ResourcesPage() {
                     <h2 className="rs-card__title"><a href={`#${r.id.toLowerCase()}`}>{r.title}</a></h2>
                     <p className="rs-card__desc">{r.description}</p>
                     <div className="rs-card__foot">
-                      <span className="rs-mono rs-muted">{r.format} · {r.size}</span>
-                      <a className="rs-btn" href={r.file} download={r.downloadName}>다운로드 ↓</a>
+                      <span className="rs-mono rs-muted">{r.extra ? `${r.format} + ${r.extra.format}` : `${r.format} · ${r.size}`}</span>
+                      <a className="rs-btn" href={`#${r.id.toLowerCase()}`}>{r.extra ? '자세히 →' : '다운로드 ↓'}</a>
                     </div>
                   </div>
                 </article>
