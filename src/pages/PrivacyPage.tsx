@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <article className="container pv">
           <div className="rs-eyebrow">PRIVACY POLICY</div>
           <h1 className="rs-title">개인정보 처리방침</h1>
-          <p className="pv-meta rs-mono">시행일 {PRIVACY_EFFECTIVE}</p>
+          <p className="pv-meta rs-mono">시행일 {PRIVACY_EFFECTIVE} · 개정 2026-12-07</p>
 
           <p>S A W Brandbuilder(이하 회사)는 개인정보 보호법에 따라 이용자의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 처리방침을 둡니다.</p>
 
@@ -76,7 +76,8 @@ export default function PrivacyPage() {
           <p>폼 데이터는 전송과 저장 중 암호화되며, 관리 계정은 대표 1인만 접근합니다. 안내 메일은 받는 사람이 서로 보이지 않게(숨은 참조 또는 발송 도구) 보냅니다.</p>
 
           <h2>제9조 쿠키와 접속 기록</h2>
-          <p>회사 사이트는 이용자를 식별하거나 추적하는 쿠키와 분석 도구를 쓰지 않습니다. 다만 글꼴(Google Fonts, jsDelivr)과 문의 폼(Forminit)을 불러오는 과정에서 각 서비스에 접속 IP 등 기본 접속 정보가 전달될 수 있고, 사이트 호스팅 업체(Vercel, 미국)는 보안과 운영을 위해 접속 기록을 일정 기간 보관할 수 있습니다.</p>
+          <p>회사 사이트는 이용자를 식별하거나 추적하는 쿠키를 쓰지 않습니다. 사이트 개선을 위해 호스팅 업체 Vercel(미국)의 방문 통계 기능(Vercel Web Analytics)을 씁니다. 이 기능은 쿠키를 쓰지 않으며, 방문한 페이지, 유입 경로, 기기·브라우저 종류, 국가 같은 정보를 개인을 알아볼 수 없는 형태로 모아 통계로만 보여 줍니다.</p>
+          <p>또한 글꼴(Google Fonts, jsDelivr)과 문의 폼(Forminit)을 불러오는 과정에서 각 서비스에 접속 IP 등 기본 접속 정보가 전달될 수 있고, Vercel은 보안과 운영을 위해 접속 기록을 일정 기간 보관할 수 있습니다.</p>
 
           <h2>제10조 개인정보 보호책임자</h2>
           <ul>
@@ -90,6 +91,7 @@ export default function PrivacyPage() {
 
           <h2>제12조 시행일</h2>
           <p>이 처리방침은 2026년 12월 2일부터 적용합니다.</p>
+          <p>개정 이력: 2026년 12월 7일 제9조에 방문 통계 기능(Vercel Web Analytics) 사용을 추가했습니다.</p>
         </article>
       </main>
       <Footer />
