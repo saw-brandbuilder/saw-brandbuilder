@@ -7,6 +7,13 @@ import { resources, type Resource } from '../data/resources';
 // 업데이트 메일 구독: 처리방침(/privacy, 2026-12-02 시행) 게시와 함께 공개. 목적은 업데이트 안내 전용(A안)
 const SIGNUP_ENABLED = true;
 
+// 다운로드 횟수: Hobby 플랜엔 커스텀 이벤트가 없어서, 가상 페이지뷰(/download/R-001-xlsx)로 기록한다.
+type VaFn = (event: 'pageview', props: { route: string; path: string }) => void;
+const countDownload = (id: string, format: string) => {
+  const va = (window as unknown as { va?: VaFn }).va;
+  va?.('pageview', { route: '/download/[file]', path: `/download/${id}-${format.toLowerCase()}` });
+};
+
 const idFromHash = () => decodeURIComponent(window.location.hash.replace('#', '')).toUpperCase();
 
 
@@ -76,12 +83,12 @@ function Detail({ r }: { r: Resource }) {
           )}
           <div className="rs-detail__dl">
             <span className="rs-mono rs-muted">{r.format} · {r.size}</span>
-            <a className="rs-btn rs-btn--lg" href={r.file} download={r.downloadName}>{r.extra ? `${r.format} 다운로드 ↓` : '다운로드 ↓'}</a>
+            <a className="rs-btn rs-btn--lg" href={r.file} download={r.downloadName} onClick={() => countDownload(r.id, r.format)}>{r.extra ? `${r.format} 다운로드 ↓` : '다운로드 ↓'}</a>
           </div>
           {r.extra && (
             <div className="rs-detail__dl">
               <span className="rs-mono rs-muted">{r.extra.format} · {r.extra.size}</span>
-              <a className="rs-btn rs-btn--lg" href={r.extra.file} download={r.extra.downloadName}>{r.extra.format} 다운로드 ↓</a>
+              <a className="rs-btn rs-btn--lg" href={r.extra.file} download={r.extra.downloadName} onClick={() => r.extra && countDownload(r.id, r.extra.format)}>{r.extra.format} 다운로드 ↓</a>
             </div>
           )}
           {SIGNUP_ENABLED && <UpdateSignup r={r} />}
