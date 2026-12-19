@@ -13,6 +13,7 @@ export default function PrivacyPage() {
           <nav className="rs-nav__menu">
             <a href="/" className="rs-nav__link">Home</a>
             <a href="/resources/" className="rs-nav__link">Resources</a>
+            <a href="/blog/" className="rs-nav__link">Blog</a>
           </nav>
         </div>
       </header>

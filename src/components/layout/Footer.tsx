@@ -22,6 +22,8 @@ export default function Footer() {
               <dd><a href="https://instagram.com/s_a_w_brandbuilder" target="_blank" rel="noopener">@s_a_w_brandbuilder</a></dd>
               <dt>Resources</dt>
               <dd><a href="/resources/">자료실 · 무료 양식</a></dd>
+              <dt>Blog</dt>
+              <dd><a href="/blog/">AX 솔루션 개발기</a></dd>
             </dl>
           </div>
 

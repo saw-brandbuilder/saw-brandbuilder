@@ -38,6 +38,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
           <a href="#values" className="nav__link">Values</a>
           <a href="#services" className="nav__link">Services</a>
           <a href="#portfolio" className="nav__link">Portfolio</a>
+          <a href="/blog/" className="nav__link">Blog</a>
         </div>
         <div className="nav__actions">
           <a href="/resources/" className="nav__cta nav__cta--res">
